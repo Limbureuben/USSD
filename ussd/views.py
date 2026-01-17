@@ -46,7 +46,7 @@ def ussd_view(request):
                 }
 
                 try:
-                    openspace_url = 'http://127.0.0.1:8000/api/v1/ussd/'
+                    openspace_url = 'http://95.111.247.129:8099/api/v1/ussd/'
                     res = requests.post(openspace_url, data=payload)
                     if res.status_code == 200:
                         print("Submitted successfully")
@@ -74,7 +74,7 @@ def ussd_view(request):
             elif len(steps) == 2:
                 reference_number = steps[1]
                 try:
-                    status_url = f'http://127.0.0.1:8000/api/v1/reference-ussd/{reference_number}/'
+                    status_url = f'http://95.111.247.129:8099/api/v1/reference-ussd/{reference_number}/'
                     res = requests.get(status_url)
                     if res.status_code == 200:
                         data = res.json()
