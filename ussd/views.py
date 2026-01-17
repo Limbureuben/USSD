@@ -1,4 +1,5 @@
 import uuid
+import os
 import requests # type: ignore
 from django.http import HttpResponse # type: ignore
 from django.views.decorators.csrf import csrf_exempt # type: ignore
@@ -46,7 +47,9 @@ def ussd_view(request):
                 }
 
                 try:
-                    openspace_url = 'http://95.111.247.129:8099/api/v1/ussd/'
+                    # Use environment variable for the API URL
+                    api_base = os.getenv('API_BASE_URL', 'http://95.111.247.129:8099').rstrip('/')
+                    openspace_url = f'{api_base}/api/v1/ussd/'
                     res = requests.post(openspace_url, data=payload)
                     if res.status_code == 200:
                         print("Submitted successfully")
@@ -74,7 +77,8 @@ def ussd_view(request):
             elif len(steps) == 2:
                 reference_number = steps[1]
                 try:
-                    status_url = f'http://95.111.247.129:8099/api/v1/reference-ussd/{reference_number}/'
+                    api_base = os.getenv('API_BASE_URL', 'http://95.111.247.129:8099').rstrip('/')
+                    status_url = f'{api_base}/api/v1/reference-ussd/{reference_number}/'
                     res = requests.get(status_url)
                     if res.status_code == 200:
                         data = res.json()
